@@ -33,6 +33,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       images: [{ url: w.image_url, alt: w.image_alt }],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | Хралупата`,
+      description,
+      images: [{ url: w.image_url, alt: w.image_alt }],
+    },
   }
 }
 

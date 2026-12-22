@@ -18,7 +18,6 @@ export const metadata: Metadata = {
     title: "Онлайн тест по английски за деца | Хралупата",
     description: "Безплатен входящ тест и тестове по нива – от Pre-A1 до C2.",
     url: "/testove",
-    images: [{ url: "/images/angliyski-deca.png", alt: "Деца на курс по английски език в Хралупата" }],
   },
 }
 

@@ -41,7 +41,7 @@ async function workshopEntries(): Promise<Entry[]> {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries = [...staticEntries, ...(await workshopEntries())]
   return entries.map(({ path, changeFrequency, priority }) => ({
-    url: path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`,
+    url: path === "/" ? SITE_URL : `${SITE_URL}${path}`,
     changeFrequency,
     priority,
   }))

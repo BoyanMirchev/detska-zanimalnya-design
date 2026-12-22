@@ -46,14 +46,6 @@ export const metadata: Metadata = {
     description:
       "Детска занималня в центъра на София за деца от 1. до 7. клас – домашни, малки групи и грижа в Хралупата.",
     url: "/",
-    images: [
-      {
-        url: "/images/banner-hallway.png",
-        width: 1200,
-        height: 630,
-        alt: "Ученическа занималня Хралупата в центъра на София",
-      },
-    ],
   },
 }
 

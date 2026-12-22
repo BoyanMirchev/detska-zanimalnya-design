@@ -19,14 +19,6 @@ export const metadata: Metadata = {
     title,
     description,
     url: "/kursove/nvo-12-klas",
-    images: [
-      {
-        url: "/images/nvo-12-klas-og.png",
-        width: 1200,
-        height: 630,
-        alt: "Подготовка за матури (ДЗИ) в 12. клас в Хралупата",
-      },
-    ],
   },
 }
 

@@ -22,7 +22,6 @@ export const metadata: Metadata = {
     title: "Коледни работилници за деца в София | Хралупата",
     description,
     url: "/rabotilnici",
-    images: [{ url: "/images/rabotilnici/koledni-rabotilnici.png", alt: "Деца творят на празнична коледна работилница" }],
   },
 }
 
