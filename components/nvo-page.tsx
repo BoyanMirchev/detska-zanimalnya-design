@@ -9,6 +9,7 @@ import { ContactDialog } from "@/components/contact-dialog"
 import { PhoneLink } from "@/components/phone-link"
 import { Reveal } from "@/components/reveal"
 import { contact } from "@/lib/nav"
+import { ServiceJsonLd } from "@/components/json-ld"
 
 const ENROLL_HREF = "#zapisvane"
 
@@ -68,6 +69,8 @@ export type NvoSection =
 export type NvoPageProps = {
   slug: string
   grade: string
+  /** Exam name shown in the badge and H1; defaults to "НВО {grade} клас". */
+  exam?: string
   heroText: string
   heroCta: string
   heroImage: string
@@ -89,14 +92,14 @@ function CheckItem({ children }: { children: ReactNode }) {
 }
 
 function NvoHero({
-  grade,
+  exam,
   text,
   cta,
   image,
   imageAlt,
   landscape = false,
 }: {
-  grade: string
+  exam: string
   text: string
   cta: string
   image: string
@@ -111,12 +114,12 @@ function NvoHero({
         <div>
           <div className="animate-pop mb-6 inline-flex items-center gap-2 rounded-full border border-brand/15 bg-paper/80 px-4 py-2 text-sm font-extrabold text-brand-dark shadow-sm">
             <Sparkles className="h-4 w-4 text-sun" aria-hidden="true" />
-            НВО {grade} клас
+            {exam}
           </div>
           <h1 className="max-w-2xl text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.02em] text-ink sm:text-6xl">
             Подготовка за{" "}
             <span className="relative inline-block whitespace-nowrap text-brand">
-              НВО {grade} клас
+              {exam}
               <svg className="absolute -bottom-5 left-0 w-full" viewBox="0 0 330 22" fill="none" aria-hidden="true">
                 <path d="M4 14C78 2 221 2 326 13" stroke="#F4B63F" strokeWidth="9" strokeLinecap="round" />
               </svg>
@@ -404,10 +407,23 @@ function NvoFinalCta({ title, text, cta }: { title: string; text: string; cta: s
 }
 
 export function NvoPage(props: NvoPageProps) {
+  const exam = props.exam ?? `НВО ${props.grade} клас`
+  const path = `/kursove/${props.slug}`
   return (
     <main className="overflow-hidden">
+      <ServiceJsonLd
+        name={`Подготовка за ${exam}`}
+        description={props.heroText}
+        path={path}
+        serviceType="Подготовка за изпити"
+        audience={`Ученици в ${props.grade} клас`}
+        crumbs={[
+          { name: "Курсове", path: "/kursove" },
+          { name: `Подготовка за ${exam}`, path },
+        ]}
+      />
       <NvoHero
-        grade={props.grade}
+        exam={exam}
         text={props.heroText}
         cta={props.heroCta}
         image={props.heroImage}

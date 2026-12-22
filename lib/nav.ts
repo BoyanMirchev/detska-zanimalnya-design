@@ -76,8 +76,8 @@ export const kursoveChildren: NavChild[] = [
     href: "/kursove/nvo-10-klas",
   },
   {
-    label: "Подготовка за НВО 12. клас",
-    short: "НВО 12. клас",
+    label: "Подготовка за матури (ДЗИ) 12. клас",
+    short: "Матури (ДЗИ) 12. клас",
     age: "Математика и БЕЛ",
     href: "/kursove/nvo-12-klas",
   },

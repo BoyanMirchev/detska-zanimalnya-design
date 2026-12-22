@@ -5,6 +5,7 @@ import { ArrowRight, Check } from "lucide-react"
 import { PageHero, BottomCTA, SectionHeading } from "@/components/sections"
 import { zanimalnyaChildren } from "@/lib/nav"
 import { PricingTable } from "@/components/pricing/pricing-table"
+import { ServiceJsonLd } from "@/components/json-ld"
 
 export type Feature = { icon: LucideIcon; title: string; text: string }
 export type ApproachItem = { title: string; text: string }
@@ -29,8 +30,17 @@ export type ProgramPageProps = {
 }
 
 export function ProgramPage(props: ProgramPageProps) {
+  const name = [props.title, props.highlight].filter(Boolean).join(" ")
+  const path = `/zanimalnya/${props.slug}`
   return (
     <main className="overflow-hidden">
+      <ServiceJsonLd
+        name={name}
+        description={props.heroText}
+        path={path}
+        serviceType="Занималня за деца"
+        crumbs={[{ name, path }]}
+      />
       <PageHero
         badge={props.badge}
         title={props.title}

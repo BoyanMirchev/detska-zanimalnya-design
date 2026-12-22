@@ -26,13 +26,15 @@ import { HomeHero } from "@/components/home-hero"
 import { BottomCTA, SectionHeading } from "@/components/sections"
 import { Reveal } from "@/components/reveal"
 import { contact } from "@/lib/nav"
+import { JsonLd } from "@/components/json-ld"
+import { SITE_URL, jsonLdGraph, organizationJsonLd, websiteJsonLd } from "@/lib/seo"
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Ученическа занималня в София | Хралупата",
+    absolute: "Детска занималня в София за ученици 1–7 клас | Хралупата",
   },
   description:
-    "Ученическа занималня в София за деца от 1. до 7. клас. Подготовка на домашни, малки групи, образователни занимания и грижа в Хралупата.",
+    "Детска занималня в центъра на София за деца от 1. до 7. клас – подготовка на домашни, малки групи, предучилищна и лятна занималня, английски и програмиране.",
   alternates: {
     canonical: "/",
   },
@@ -40,9 +42,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "bg_BG",
     siteName: "Хралупата",
-    title: "Ученическа занималня в София | Хралупата",
+    title: "Детска занималня в София за ученици 1–7 клас | Хралупата",
     description:
-      "Ученическа занималня в София за деца от 1. до 7. клас. Подготовка на домашни, малки групи и грижа в Хралупата.",
+      "Детска занималня в центъра на София за деца от 1. до 7. клас – домашни, малки групи и грижа в Хралупата.",
     url: "/",
     images: [
       {
@@ -160,8 +162,8 @@ const programs = [
   },
   {
     icon: GraduationCap,
-    title: "НВО 12. клас",
-    age: "Математика и БЕЛ",
+    title: "Матури (ДЗИ) 12. клас",
+    age: "БЕЛ и математика",
     href: "/kursove/nvo-12-klas",
     text: "Целенасочена подготовка за матурите с пробни изпити и ясен план до изпита.",
   },
@@ -224,40 +226,12 @@ const gallery = [
 ]
 
 export default function Home() {
-  const siteUrl = "https://www.хралупата.com"
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "EducationalOrganization",
-        "@id": `${siteUrl}/#organization`,
-        name: "Хралупата",
-        alternateName: "Ученическа занималня Хралупата",
-        description:
-          "Ученическа занималня в центъра на София за деца от 1. до 7. клас – учебна подготовка, малки групи, предучилищна и лятна занималня.",
-        url: siteUrl,
-        logo: `${siteUrl}/images/logo-round.png`,
-        image: `${siteUrl}/images/banner-hallway.png`,
-        telephone: "+359886679774",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "ул. „Княз Борис I“ 127",
-          addressLocality: "София",
-          postalCode: "1000",
-          addressCountry: "BG",
-        },
-        areaServed: "София",
-        openingHoursSpecification: {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          opens: "07:30",
-          closes: "19:00",
-        },
-        sameAs: [contact.facebook, contact.instagram],
-      },
-      {
+  const jsonLd = jsonLdGraph(
+    organizationJsonLd(),
+    websiteJsonLd(),
+    {
         "@type": "FAQPage",
-        "@id": `${siteUrl}/#faq`,
+        "@id": `${SITE_URL}/#faq`,
         mainEntity: faqs.map((faq) => ({
           "@type": "Question",
           name: faq.question,
@@ -266,13 +240,12 @@ export default function Home() {
             text: faq.answer,
           },
         })),
-      },
-    ],
-  }
+    },
+  )
 
   return (
     <main className="overflow-hidden">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
       <HomeHero />
 
       <section className="overflow-hidden border-y border-brand/10 bg-ink py-4 text-white">

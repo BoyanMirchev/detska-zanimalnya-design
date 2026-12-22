@@ -7,15 +7,18 @@ import { getCurrentStudent } from "@/lib/english-tests/auth"
 import { getActiveLevelNames } from "@/lib/english-tests/student-data"
 
 export const metadata: Metadata = {
-  title: "Онлайн тест по английски – определи нивото си | Хралупата",
+  title: { absolute: "Онлайн тест по английски за деца – определи нивото | Хралупата" },
   description:
     "Безплатен онлайн входящ тест по английски език в Хралупата. Разбери ориентировъчното ниво на детето – от Pre-A1 до C2 – и следи напредъка след всеки курс.",
   alternates: { canonical: "/testove" },
   openGraph: {
     type: "website",
     locale: "bg_BG",
-    title: "Онлайн тест по английски | Хралупата",
-    description: "Входящ тест и тестове по нива – от Pre-A1 до C2.",
+    siteName: "Хралупата",
+    title: "Онлайн тест по английски за деца | Хралупата",
+    description: "Безплатен входящ тест и тестове по нива – от Pre-A1 до C2.",
+    url: "/testove",
+    images: [{ url: "/images/angliyski-deca.png", alt: "Деца на курс по английски език в Хралупата" }],
   },
 }
 
