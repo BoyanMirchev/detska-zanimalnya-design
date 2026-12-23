@@ -12,6 +12,8 @@ const staticEntries: Entry[] = [
   { path: "/zanimalnya/uchebna", changeFrequency: "monthly", priority: 0.9 },
   { path: "/zanimalnya/preduchilishtna", changeFrequency: "monthly", priority: 0.9 },
   { path: "/zanimalnya/liatna", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/zanimalnya/vzimane-ot-uchilishte", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/zanimalnya/celodnevna-poludnevna-pochasova", changeFrequency: "monthly", priority: 0.8 },
   { path: "/kursove", changeFrequency: "monthly", priority: 0.9 },
   { path: "/kursove/angliyski", changeFrequency: "monthly", priority: 0.8 },
   { path: "/kursove/shah", changeFrequency: "monthly", priority: 0.8 },

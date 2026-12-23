@@ -3,7 +3,7 @@ import Link from "next/link"
 import type { LucideIcon } from "lucide-react"
 import { ArrowRight, Check } from "lucide-react"
 import { PageHero, BottomCTA, SectionHeading } from "@/components/sections"
-import { zanimalnyaChildren } from "@/lib/nav"
+import { zanimalnyaChildren, zanimalnyaServiceLinks } from "@/lib/nav"
 import { PricingTable } from "@/components/pricing/pricing-table"
 import { ServiceJsonLd } from "@/components/json-ld"
 
@@ -70,6 +70,18 @@ export function ProgramPage(props: ProgramPageProps) {
             )
           })}
         </div>
+        <p className="mx-auto mt-4 flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 text-sm font-bold text-ink/60">
+          <span>Вижте също:</span>
+          {zanimalnyaServiceLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-brand-dark underline decoration-brand/30 underline-offset-4 transition hover:text-brand"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </p>
       </div>
 
       {/* Intro + features */}

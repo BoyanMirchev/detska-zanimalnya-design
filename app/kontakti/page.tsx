@@ -1,11 +1,12 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { Phone, Clock3, MessageCircleMore, CalendarCheck, MapPin, School } from "lucide-react"
 import { Facebook, Instagram } from "@/components/social-icons"
 import { PageHero, SectionHeading } from "@/components/sections"
 import { ContactDialog } from "@/components/contact-dialog"
 import { PhoneLink } from "@/components/phone-link"
 import { Reveal } from "@/components/reveal"
-import { contact } from "@/lib/nav"
+import { contact, pickupSchools } from "@/lib/nav"
 
 export const metadata: Metadata = {
   title: "Контакти и записване",
@@ -34,15 +35,7 @@ const phones = [
   { label: "Номер за Английски", value: contact.phoneEnglish, href: contact.phoneEnglishHref },
 ]
 
-const schools = [
-  "134 СУ „Димчо Дебелянов“",
-  "18 СУ „Уилям Гладстоун“",
-  "30 СУ „Братя Миладинови“",
-  "76 ОУ „Уилиам Сароян“",
-  "46 ОУ „Константин Фотинов“",
-  "41 СУ „Св. Патриарх Евтимий“",
-  "32 СУ „Св. Климент Охридски“",
-]
+const schools = pickupSchools
 
 const mapSrc =
   "https://www.google.com/maps?q=" +
@@ -211,6 +204,12 @@ export default function KontaktiPage() {
                   </li>
                 ))}
               </ul>
+              <Link
+                href="/zanimalnya/vzimane-ot-uchilishte"
+                className="mt-6 inline-flex items-center gap-2 font-extrabold text-brand-dark underline decoration-brand/30 underline-offset-4 transition hover:text-brand"
+              >
+                Как работи взимането от училище
+              </Link>
             </Reveal>
           </div>
         </div>

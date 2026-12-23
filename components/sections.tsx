@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import Image from "next/image"
 import { ArrowRight, MessageCircleMore, Phone, Sparkles } from "lucide-react"
 import { ContactDialog } from "@/components/contact-dialog"
@@ -14,6 +15,7 @@ export function PageHero({
   showEnglishPhone = false,
   phone = contact.phonePrimary,
   phoneHref = contact.phonePrimaryHref,
+  breadcrumbs,
 }: {
   badge: string
   title: string
@@ -24,6 +26,7 @@ export function PageHero({
   showEnglishPhone?: boolean
   phone?: string
   phoneHref?: string
+  breadcrumbs?: ReactNode
 }) {
   return (
     <section className="noise relative px-5 pb-16 pt-32 sm:px-8 lg:pt-40">
@@ -31,6 +34,7 @@ export function PageHero({
       <div className="animate-float-slow absolute -right-24 top-16 h-80 w-80 rounded-full bg-brand/15 blur-3xl" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
+          {breadcrumbs}
           <div className="animate-pop mb-6 inline-flex items-center gap-2 rounded-full border border-brand/15 bg-paper/80 px-4 py-2 text-sm font-extrabold text-brand-dark shadow-sm">
             <Sparkles className="h-4 w-4 text-sun" />
             {badge}
