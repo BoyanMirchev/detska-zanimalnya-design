@@ -130,7 +130,7 @@ export default function ZaNasPage() {
       <section className="px-5 py-20 sm:px-8 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2 lg:items-center">
           <div>
-            <SectionHeading eyebrow="Нашата база" title="Пространства, съз��адени за спокойно учене." />
+            <SectionHeading eyebrow="Нашата база" title="Пространства, създадени за спокойно учене." />
             <p className="mt-6 text-lg font-semibold leading-8 text-ink/65">
               Занималнята е обзаведена така, че всяко кътче да има своята роля — за учене, за творчество, за четене и
               за почивка.
