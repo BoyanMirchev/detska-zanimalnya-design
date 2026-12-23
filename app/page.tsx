@@ -276,12 +276,12 @@ export default function Home() {
                   <div className="grid h-14 w-14 place-items-center rounded-[20px] bg-brand-soft text-brand-dark transition duration-300 group-hover:-rotate-6 group-hover:scale-105">
                     <Icon className="h-7 w-7" />
                   </div>
-                  <div className="mt-10 flex flex-wrap items-end justify-between gap-4">
-                    <div>
+                  <div className="mt-10 flex items-end justify-between gap-4">
+                    <div className="min-w-0">
                       <span className="text-sm font-black uppercase tracking-[0.16em] text-ink/45">{program.age}</span>
-                      <h3 className="mt-2 text-3xl font-extrabold text-ink">{program.title}</h3>
+                      <h3 className="mt-2 text-balance text-3xl font-extrabold text-ink">{program.title}</h3>
                     </div>
-                    <span className="grid h-11 w-11 place-items-center rounded-full border border-brand/20 bg-cream transition group-hover:bg-brand group-hover:text-white">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-brand/20 bg-cream transition group-hover:bg-brand group-hover:text-white">
                       <ArrowRight className="h-5 w-5" />
                     </span>
                   </div>
