@@ -123,6 +123,20 @@ export function serviceJsonLd({ name, description, path, serviceType, audience }
   }
 }
 
+export type FaqItem = { question: string; answer: string }
+
+export function faqJsonLd(path: string, faqs: FaqItem[]) {
+  return {
+    "@type": "FAQPage",
+    "@id": `${absoluteUrl(path)}#faq`,
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  }
+}
+
 export function jsonLdGraph(...nodes: object[]) {
   return { "@context": "https://schema.org", "@graph": nodes }
 }

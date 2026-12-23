@@ -1,4 +1,12 @@
-import { breadcrumbJsonLd, jsonLdGraph, serviceJsonLd, type Crumb, type ServiceSchemaInput } from "@/lib/seo"
+import {
+  breadcrumbJsonLd,
+  faqJsonLd,
+  jsonLdGraph,
+  serviceJsonLd,
+  type Crumb,
+  type FaqItem,
+  type ServiceSchemaInput,
+} from "@/lib/seo"
 
 export function JsonLd({ data }: { data: object }) {
   return (
@@ -15,7 +23,13 @@ export function BreadcrumbJsonLd({ crumbs }: { crumbs: Crumb[] }) {
   return <JsonLd data={jsonLdGraph(breadcrumbJsonLd(crumbs))} />
 }
 
-/** Service + BreadcrumbList for a service/course landing page. */
-export function ServiceJsonLd({ crumbs, ...service }: ServiceSchemaInput & { crumbs: Crumb[] }) {
-  return <JsonLd data={jsonLdGraph(serviceJsonLd(service), breadcrumbJsonLd(crumbs))} />
+/** Service + BreadcrumbList (+ FAQPage when the page shows visible FAQs) for a service/course landing page. */
+export function ServiceJsonLd({
+  crumbs,
+  faqs,
+  ...service
+}: ServiceSchemaInput & { crumbs: Crumb[]; faqs?: FaqItem[] }) {
+  const nodes: object[] = [serviceJsonLd(service), breadcrumbJsonLd(crumbs)]
+  if (faqs?.length) nodes.push(faqJsonLd(service.path, faqs))
+  return <JsonLd data={jsonLdGraph(...nodes)} />
 }

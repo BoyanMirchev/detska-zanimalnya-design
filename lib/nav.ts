@@ -32,6 +32,23 @@ export const zanimalnyaChildren: NavChild[] = [
   },
 ]
 
+/** Attendance formats and services shared by all zanimalnya programs (not separate programs). */
+export const zanimalnyaServiceLinks: HeaderLink[] = [
+  { label: "Целодневна, полудневна и почасова", href: "/zanimalnya/celodnevna-poludnevna-pochasova", hint: "Режими на посещение" },
+  { label: "Взимане от училище", href: "/zanimalnya/vzimane-ot-uchilishte", hint: "1.–7. клас" },
+]
+
+/** Schools near the centre for which we offer taking children to and from school. */
+export const pickupSchools = [
+  "134 СУ „Димчо Дебелянов“",
+  "18 СУ „Уилям Гладстоун“",
+  "30 СУ „Братя Миладинови“",
+  "76 ОУ „Уилиам Сароян“",
+  "46 ОУ „Константин Фотинов“",
+  "41 СУ „Св. Патриарх Евтимий“",
+  "32 СУ „Св. Климент Охридски“",
+]
+
 export const kursoveChildren: NavChild[] = [
   {
     label: "Шах за деца",
@@ -116,7 +133,7 @@ const toHeaderLink = (child: NavChild): HeaderLink => ({ label: child.short, hre
 // Compact grouping used by the site header; `navItems` stays the full flat list for the footer.
 export const headerNavItems: HeaderNavItem[] = [
   { label: "Начало", href: "/" },
-  { label: "Занималня", children: zanimalnyaChildren.map(toHeaderLink) },
+  { label: "Занималня", children: [...zanimalnyaChildren.map(toHeaderLink), ...zanimalnyaServiceLinks] },
   {
     label: "Курсове",
     overview: { label: "Всички курсове", href: "/kursove" },
