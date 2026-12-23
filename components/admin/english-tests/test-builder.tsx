@@ -492,7 +492,7 @@ export function TestBuilder({
               )}
               {questionIds.length > selectedQuestions.length && (
                 <p role="alert" className="rounded-2xl bg-[#F27B6B]/15 px-4 py-2 text-sm font-bold text-[#C7503F]">
-                  {questionIds.length - selectedQuestions.length} от избраните въпроси вече не са активни в банката. Премахнете ги ��ли ги
+                  {questionIds.length - selectedQuestions.length} от избраните въпроси вече не са активни в банката. Премахнете ги или ги
                   заменете, преди да запазите.
                 </p>
               )}
@@ -624,7 +624,7 @@ export function TestBuilder({
           />
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Ма��симален брой опити (0 = без ограничение)" htmlFor="t-attempts">
+          <Field label="Максимален брой опити (0 = без ограничение)" htmlFor="t-attempts">
             <input
               id="t-attempts"
               type="number"
