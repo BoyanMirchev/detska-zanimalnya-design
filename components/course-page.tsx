@@ -5,6 +5,7 @@ import { ArrowRight, Check } from "lucide-react"
 import { PageHero, BottomCTA, SectionHeading } from "@/components/sections"
 import { kursoveChildren } from "@/lib/nav"
 import { PricingTable } from "@/components/pricing/pricing-table"
+import { ServiceJsonLd } from "@/components/json-ld"
 
 export type CourseHighlight = { icon: LucideIcon; title: string; text: string }
 export type CourseModule = { title: string; topics: string[] }
@@ -59,8 +60,20 @@ export function CourseSwitcher({ slug }: { slug: string }) {
 }
 
 export function CoursePage(props: CoursePageProps) {
+  const name = [props.title, props.highlight].filter(Boolean).join(" ")
+  const path = `/kursove/${props.slug}`
   return (
     <main className="overflow-hidden">
+      <ServiceJsonLd
+        name={name}
+        description={props.heroText}
+        path={path}
+        serviceType="Курс за деца"
+        crumbs={[
+          { name: "Курсове", path: "/kursove" },
+          { name, path },
+        ]}
+      />
       <PageHero
         badge={props.badge}
         title={props.title}

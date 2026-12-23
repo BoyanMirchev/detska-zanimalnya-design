@@ -76,8 +76,8 @@ export const kursoveChildren: NavChild[] = [
     href: "/kursove/nvo-10-klas",
   },
   {
-    label: "Подготовка за НВО 12. клас",
-    short: "НВО 12. клас",
+    label: "Подготовка за матури (ДЗИ) 12. клас",
+    short: "Матури (ДЗИ) 12. клас",
     age: "Математика и БЕЛ",
     href: "/kursove/nvo-12-klas",
   },
@@ -99,6 +99,44 @@ export const navItems: NavItem[] = [
   { label: "Полезно", href: "/polezno" },
   { label: "За нас", href: "/za-nas" },
   { label: "Контакти", href: "/kontakti" },
+]
+
+export type HeaderLink = {
+  label: string
+  href: string
+  hint?: string
+}
+
+export type HeaderNavItem =
+  | { label: string; href: string; children?: undefined }
+  | { label: string; href?: undefined; overview?: HeaderLink; children: HeaderLink[]; wide?: boolean }
+
+const toHeaderLink = (child: NavChild): HeaderLink => ({ label: child.short, href: child.href, hint: child.age })
+
+// Compact grouping used by the site header; `navItems` stays the full flat list for the footer.
+export const headerNavItems: HeaderNavItem[] = [
+  { label: "Начало", href: "/" },
+  { label: "Занималня", children: zanimalnyaChildren.map(toHeaderLink) },
+  {
+    label: "Курсове",
+    overview: { label: "Всички курсове", href: "/kursove" },
+    wide: true,
+    children: [...kursoveChildren.map(toHeaderLink), { label: "Програмиране", href: "/programirane" }],
+  },
+  {
+    label: "Работилници",
+    overview: { label: "Всички работилници", href: "/rabotilnici" },
+    children: rabotilniciChildren.map(toHeaderLink),
+  },
+  {
+    label: "Информация",
+    children: [
+      { label: "За нас", href: "/za-nas" },
+      { label: "Плащане", href: "/plashtane" },
+      { label: "Полезно", href: "/polezno" },
+      { label: "Контакти", href: "/kontakti" },
+    ],
+  },
 ]
 
 export const contact = {

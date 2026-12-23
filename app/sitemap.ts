@@ -1,108 +1,48 @@
 import type { MetadataRoute } from "next"
+import { getPublishedWorkshops } from "@/lib/workshops/db"
+import { SITE_URL } from "@/lib/seo"
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://www.хралупата.com"
+// Pick up newly published workshops without a redeploy.
+export const revalidate = 3600
 
-  return [
-    {
-      url: `${baseUrl}/`,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/zanimalnya/uchebna`,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/zanimalnya/preduchilishtna`,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/zanimalnya/liatna`,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/zanimalnya/junior`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/kursove`,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/kursove/angliyski`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/testove`,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/kursove/shah`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/kursove/predpriemachestvo`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/kursove/nvo-4-klas`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/kursove/nvo-7-klas`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/kursove/nvo-10-klas`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/kursove/nvo-12-klas`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/rabotilnici`,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    ...["pismo-do-dyado-koleda", "koledni-igrachki", "koledni-medenki"].map((slug) => ({
-      url: `${baseUrl}/rabotilnici/${slug}`,
-      changeFrequency: "weekly" as const,
-      priority: 0.8,
-    })),
-    {
-      url: `${baseUrl}/programirane`,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/polezno`,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/za-nas`,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/kontakti`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-  ]
+type Entry = { path: string; changeFrequency: "weekly" | "monthly"; priority: number }
+
+const staticEntries: Entry[] = [
+  { path: "/", changeFrequency: "weekly", priority: 1 },
+  { path: "/zanimalnya/uchebna", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/zanimalnya/preduchilishtna", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/zanimalnya/liatna", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/kursove", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/kursove/angliyski", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/kursove/shah", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/kursove/predpriemachestvo", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/kursove/nvo-4-klas", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/kursove/nvo-7-klas", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/kursove/nvo-10-klas", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/kursove/nvo-12-klas", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/programirane", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/testove", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/rabotilnici", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/polezno", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/za-nas", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/kontakti", changeFrequency: "monthly", priority: 0.8 },
+]
+
+async function workshopEntries(): Promise<Entry[]> {
+  try {
+    const workshops = await getPublishedWorkshops()
+    return workshops.map((w) => ({ path: `/rabotilnici/${w.slug}`, changeFrequency: "weekly", priority: 0.8 }))
+  } catch (error) {
+    console.error("[sitemap] failed to load workshops", error)
+    return []
+  }
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const entries = [...staticEntries, ...(await workshopEntries())]
+  return entries.map(({ path, changeFrequency, priority }) => ({
+    url: path === "/" ? SITE_URL : `${SITE_URL}${path}`,
+    changeFrequency,
+    priority,
+  }))
 }

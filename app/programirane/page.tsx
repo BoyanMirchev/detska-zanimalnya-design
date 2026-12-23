@@ -7,6 +7,7 @@ import {
   ProgramiraneIntro,
 } from "@/components/programirane-content"
 import { PricingTable } from "@/components/pricing/pricing-table"
+import { ServiceJsonLd } from "@/components/json-ld"
 
 // Prices come from the central pricing table; saves revalidate immediately, this hourly
 // refresh rolls date-based promotions over.
@@ -43,6 +44,13 @@ const details = [
 export default function ProgramiranePage() {
   return (
     <main className="overflow-hidden">
+      <ServiceJsonLd
+        name="Програмиране и роботика за деца"
+        description="Курс по програмиране и роботика за деца в София. Малки групи, създаване на игри, основи на програмирането, логика и практически проекти."
+        path="/programirane"
+        serviceType="Курс за деца"
+        crumbs={[{ name: "Програмиране за деца", path: "/programirane" }]}
+      />
       <PageHero
         badge="Първи стъпки в света на технологиите"
         title="Програмиране за"

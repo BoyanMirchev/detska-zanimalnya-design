@@ -8,14 +8,12 @@ import {
   Brain,
   Check,
   ClipboardCheck,
-  Clock3,
   Languages,
   PenLine,
   GraduationCap,
   HeartHandshake,
   Lightbulb,
   MessagesSquare,
-  Phone,
   Puzzle,
   ShieldCheck,
   Sparkles,
@@ -24,18 +22,19 @@ import {
   Target,
   UsersRound,
 } from "lucide-react"
-import { ContactDialog } from "@/components/contact-dialog"
+import { HomeHero } from "@/components/home-hero"
 import { BottomCTA, SectionHeading } from "@/components/sections"
 import { Reveal } from "@/components/reveal"
-import { PhoneLink } from "@/components/phone-link"
 import { contact } from "@/lib/nav"
+import { JsonLd } from "@/components/json-ld"
+import { SITE_URL, jsonLdGraph, organizationJsonLd, websiteJsonLd } from "@/lib/seo"
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Ученическа занималня в София | Хралупата",
+    absolute: "Детска занималня в София за ученици 1–7 клас | Хралупата",
   },
   description:
-    "Ученическа занималня в София за деца от 1. до 7. клас. Подготовка на домашни, малки групи, образователни занимания и грижа в Хралупата.",
+    "Детска занималня в центъра на София за деца от 1. до 7. клас – подготовка на домашни, малки групи, предучилищна и лятна занималня, английски и програмиране.",
   alternates: {
     canonical: "/",
   },
@@ -43,18 +42,10 @@ export const metadata: Metadata = {
     type: "website",
     locale: "bg_BG",
     siteName: "Хралупата",
-    title: "Ученическа занималня в София | Хралупата",
+    title: "Детска занималня в София за ученици 1–7 клас | Хралупата",
     description:
-      "Ученическа занималня в София за деца от 1. до 7. клас. Подготовка на домашни, малки групи и грижа в Хралупата.",
+      "Детска занималня в центъра на София за деца от 1. до 7. клас – домашни, малки групи и грижа в Хралупата.",
     url: "/",
-    images: [
-      {
-        url: "/images/banner-hallway.png",
-        width: 1200,
-        height: 630,
-        alt: "Ученическа занималня Хралупата в центъра на София",
-      },
-    ],
   },
 }
 
@@ -163,8 +154,8 @@ const programs = [
   },
   {
     icon: GraduationCap,
-    title: "НВО 12. клас",
-    age: "Математика и БЕЛ",
+    title: "Матури (ДЗИ) 12. клас",
+    age: "БЕЛ и математика",
     href: "/kursove/nvo-12-klas",
     text: "Целенасочена подготовка за матурите с пробни изпити и ясен план до изпита.",
   },
@@ -226,130 +217,13 @@ const gallery = [
   { src: "/images/photo-green-room.png", alt: "Група деца учат в зелената класна стая", cls: "md:col-span-2" },
 ]
 
-function Hero() {
-  return (
-    <section className="noise relative px-5 pb-16 pt-32 sm:px-8 lg:pt-40">
-      <div className="absolute -left-28 top-40 h-72 w-72 rounded-full bg-sun/20 blur-3xl" />
-      <div className="absolute -right-24 top-16 h-80 w-80 rounded-full bg-brand/15 blur-3xl" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-        <div>
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand/15 bg-paper/80 px-4 py-2 text-sm font-extrabold text-brand-dark shadow-sm">
-            <Star className="h-4 w-4 fill-sun text-sun" />
-            Място за любопитни малки умове
-          </div>
-          <p className="max-w-3xl text-[3rem] font-extrabold leading-[0.94] tracking-[-0.03em] text-ink sm:text-[4.5rem] lg:text-[5.5rem]">
-            Всеки ден е ново
-            <span className="relative ml-3 inline-block text-brand">
-              приключение.
-              <svg className="absolute -bottom-9 left-0 w-full" viewBox="0 0 330 22" fill="none" aria-hidden="true">
-                <path d="M4 14C78 2 221 2 326 13" stroke="#F4B63F" strokeWidth="9" strokeLinecap="round" />
-              </svg>
-            </span>
-          </p>
-          <h1 className="mt-9 max-w-xl text-xl font-extrabold leading-8 text-ink sm:text-2xl">
-            Ученическа занималня в София за деца от 1. до 7. клас
-          </h1>
-          <p className="mt-5 max-w-xl text-lg font-semibold leading-8 text-ink/65">
-            Ученическа занималня „Хралупата“ в центъра на София е място за учене, развитие и забавление за деца от 1. до
-            7. клас. Помагаме с подготовката на домашните работи, затвърждаването на учебния материал и развитието на
-            уменията на всяко дете в спокойна и приятелска среда.
-          </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <PhoneLink
-              href={contact.phonePrimaryHref}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-7 py-4 font-extrabold text-white transition hover:-translate-y-1 hover:bg-brand-dark"
-            >
-              <Phone className="h-5 w-5" />
-              {contact.phonePrimary}
-            </PhoneLink>
-            <ContactDialog />
-          </div>
-          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm font-bold text-ink/65">
-            {["От 1. до 7. клас", "Малки групи", "Опитни педагози"].map((item) => (
-              <span key={item} className="flex items-center gap-2">
-                <span className="grid h-6 w-6 place-items-center rounded-full bg-leaf text-white">
-                  <Check className="h-3.5 w-3.5" strokeWidth={3} />
-                </span>
-                {item}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="relative mx-auto w-full max-w-[520px]">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[40px] border-[10px] border-white bg-brand-soft soft-shadow">
-            <Image
-              src="/images/banner-hallway.png"
-              alt="Входът на занималня Хралупата с оранжев банер и бухалче в дървесна къщичка"
-              fill
-              sizes="(max-width: 1024px) 90vw, 520px"
-              className="object-cover"
-              priority
-            />
-          </div>
-          <div className="card-shadow absolute -left-3 top-[18%] rounded-[22px] bg-white px-4 py-3 sm:-left-6">
-            <div className="flex items-center gap-3">
-              <span className="grid h-10 w-10 place-items-center rounded-2xl bg-brand-soft text-brand-dark">
-                <HeartHandshake className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-xs font-bold text-ink/55">Грижа всеки ден</p>
-                <p className="font-extrabold text-ink">Малки групи</p>
-              </div>
-            </div>
-          </div>
-          <div className="card-shadow absolute -right-3 bottom-[6%] rounded-[22px] bg-white px-4 py-3 sm:-right-6">
-            <div className="flex items-center gap-3">
-              <span className="grid h-10 w-10 place-items-center rounded-2xl bg-leaf/15 text-leaf">
-                <Clock3 className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-xs font-bold text-ink/55">Работно време</p>
-                <p className="font-extrabold text-ink">{contact.hours}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 export default function Home() {
-  const siteUrl = "https://www.хралупата.com"
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "EducationalOrganization",
-        "@id": `${siteUrl}/#organization`,
-        name: "Хралупата",
-        alternateName: "Ученическа занималня Хралупата",
-        description:
-          "Ученическа занималня в центъра на София за деца от 1. до 7. клас – учебна подготовка, малки групи, предучилищна и лятна занималня.",
-        url: siteUrl,
-        logo: `${siteUrl}/images/logo-round.png`,
-        image: `${siteUrl}/images/banner-hallway.png`,
-        telephone: "+359886679774",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "ул. „Княз Борис I“ 127",
-          addressLocality: "София",
-          postalCode: "1000",
-          addressCountry: "BG",
-        },
-        areaServed: "София",
-        openingHoursSpecification: {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          opens: "07:30",
-          closes: "19:00",
-        },
-        sameAs: [contact.facebook, contact.instagram],
-      },
-      {
+  const jsonLd = jsonLdGraph(
+    organizationJsonLd(),
+    websiteJsonLd(),
+    {
         "@type": "FAQPage",
-        "@id": `${siteUrl}/#faq`,
+        "@id": `${SITE_URL}/#faq`,
         mainEntity: faqs.map((faq) => ({
           "@type": "Question",
           name: faq.question,
@@ -358,14 +232,13 @@ export default function Home() {
             text: faq.answer,
           },
         })),
-      },
-    ],
-  }
+    },
+  )
 
   return (
     <main className="overflow-hidden">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Hero />
+      <JsonLd data={jsonLd} />
+      <HomeHero />
 
       <section className="overflow-hidden border-y border-brand/10 bg-ink py-4 text-white">
         <div className="marquee-track flex w-max items-center gap-10 whitespace-nowrap pr-10">

@@ -1,19 +1,15 @@
 import type { MetadataRoute } from "next"
+import { SITE_URL } from "@/lib/seo"
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: [
-        "/admin/",
-        "/api/",
-        "/testove/dashboard",
-        "/testove/rezultati/",
-        "/testove/nova-parola",
-      ],
+      // Login/registration pages stay crawlable so bots can read their noindex tag.
+      disallow: ["/admin", "/api/", "/testove/dashboard", "/testove/rezultati/", "/testove/nova-parola"],
     },
-
-    sitemap: "https://www.хралупата.com/sitemap.xml",
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   }
 }

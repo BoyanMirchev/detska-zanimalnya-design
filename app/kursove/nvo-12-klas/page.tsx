@@ -2,9 +2,9 @@ import type { Metadata } from "next"
 import { BookOpenCheck, Brain, Clock, GraduationCap, PenLine, UserCheck, Users } from "lucide-react"
 import { NvoPage } from "@/components/nvo-page"
 
-const title = "Подготовка за НВО 12. клас и матури по математика и БЕЛ | Хралупата"
+const title = "Подготовка за матури (ДЗИ) в 12. клас по БЕЛ и математика | Хралупата"
 const description =
-  "Подготовка за изпитите в 12. клас и държавните зрелостни изпити по математика и български език и литература. Пробни матури, анализ на резултатите и индивидуален подход."
+  "Подготовка за държавните зрелостни изпити (ДЗИ) в 12. клас по български език и литература и математика. Пробни матури, анализ на резултатите и индивидуален подход."
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -19,14 +19,6 @@ export const metadata: Metadata = {
     title,
     description,
     url: "/kursove/nvo-12-klas",
-    images: [
-      {
-        url: "/images/nvo-12-klas-og.png",
-        width: 1200,
-        height: 630,
-        alt: "Подготовка за НВО и матури в 12. клас в Хралупата",
-      },
-    ],
   },
 }
 
@@ -35,6 +27,7 @@ export default function Nvo12Page() {
     <NvoPage
       slug="nvo-12-klas"
       grade="12."
+      exam="ДЗИ в 12. клас"
       heroText="Последната крачка преди университета – подготви се спокойно, системно и с ясна стратегия."
       heroCta="Запиши се"
       heroImage="/images/nvo-12-klas.png"
@@ -156,7 +149,7 @@ export default function Nvo12Page() {
       finalCta={{
         title: "Най-доброто време за начало е сега",
         text: "Колкото по-рано започне системната подготовка, толкова повече време има за преговор, пробни изпити и спокойно затвърждаване на знанията преди май.",
-        cta: "Запиши се за НВО 12. клас",
+        cta: "Запиши се за подготовка за матури",
       }}
     />
   )

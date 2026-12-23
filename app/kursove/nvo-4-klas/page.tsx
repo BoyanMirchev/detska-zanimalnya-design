@@ -19,14 +19,6 @@ export const metadata: Metadata = {
     title,
     description,
     url: "/kursove/nvo-4-klas",
-    images: [
-      {
-        url: "/images/banner-hallway.png",
-        width: 1200,
-        height: 630,
-        alt: "Подготовка за НВО 4. клас в Хралупата",
-      },
-    ],
   },
 }
 
